@@ -1,0 +1,223 @@
+:root {
+  --cream: #fbf6ee;
+  --paper: #fffdf9;
+  --ink: #4a4a5a;
+  --soft-ink: #8a8796;
+  --blue: #9cc3dc;
+  --blue-deep: #6f9fc0;
+  --sage: #b9cfb4;
+  --gold: #c9a24b;
+  --gold-light: #e8cf8f;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  font-family: "Quicksand", system-ui, sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 15% 10%, rgba(156, 195, 220, .35), transparent 45%),
+    radial-gradient(circle at 85% 90%, rgba(185, 207, 180, .40), transparent 45%),
+    var(--cream);
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#confetti {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 50;
+}
+
+.card {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  padding: 36px 24px 32px;
+  text-align: center;
+  background: var(--paper);
+  border-radius: 28px;
+  box-shadow: 0 18px 50px rgba(111, 159, 192, .18), 0 2px 6px rgba(0, 0, 0, .04);
+  border: 1px solid #f1e7d8;
+}
+
+.card::before,
+.card::after {
+  content: "✦";
+  position: absolute;
+  color: var(--gold-light);
+  font-size: 18px;
+}
+.card::before { top: 18px; left: 22px; }
+.card::after { bottom: 18px; right: 22px; }
+
+.step { animation: fadeUp .7s ease both; }
+.step[hidden] { display: none; }
+
+.hello {
+  margin: 0;
+  font-family: "Dancing Script", cursive;
+  font-size: 46px;
+  color: var(--blue-deep);
+  line-height: 1.1;
+}
+
+.intro {
+  margin: 6px 0 22px;
+  font-size: 17px;
+  color: var(--soft-ink);
+}
+
+/* Cœur à gratter */
+.heart-wrap {
+  position: relative;
+  width: min(300px, 80vw);
+  aspect-ratio: 100 / 90;
+  margin: 0 auto;
+  filter: drop-shadow(0 8px 16px rgba(201, 162, 75, .25));
+}
+
+.heart-bg,
+#scratch {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#scratch {
+  touch-action: none;
+  cursor: grab;
+  transition: opacity .8s ease;
+}
+#scratch.is-done {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.secret {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 22%;
+  margin: 0;
+  padding: 0 14%;
+  font-size: clamp(15px, 4.6vw, 19px);
+  line-height: 1.35;
+  color: var(--ink);
+  font-weight: 500;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.secret .big {
+  display: inline-block;
+  margin: 2px 0;
+  font-family: "Dancing Script", cursive;
+  font-size: clamp(30px, 9vw, 38px);
+  font-weight: 700;
+  color: var(--blue-deep);
+}
+
+.hint {
+  margin: 22px 0 0;
+  font-size: 15px;
+  color: var(--soft-ink);
+  transition: opacity .5s ease;
+}
+.hint.is-hidden { opacity: 0; }
+.finger {
+  display: inline-block;
+  animation: wiggle 1.6s ease-in-out infinite;
+}
+
+/* Boutons */
+.answers {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 24px;
+  animation: fadeUp .6s ease both;
+}
+.answers[hidden] { display: none; }
+
+.btn {
+  font: inherit;
+  font-weight: 600;
+  font-size: 18px;
+  border: 0;
+  border-radius: 999px;
+  padding: 14px 30px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.btn:active { transform: scale(.96); }
+
+.yes {
+  color: #fff;
+  background: linear-gradient(135deg, var(--blue), var(--blue-deep));
+  box-shadow: 0 8px 20px rgba(111, 159, 192, .4);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.no {
+  color: var(--soft-ink);
+  background: #f2eee8;
+  transition: left .25s ease, top .25s ease, transform .25s ease;
+}
+.no.is-running {
+  position: fixed;
+  z-index: 40;
+}
+
+/* Merci */
+.yay {
+  margin: 0;
+  font-family: "Dancing Script", cursive;
+  font-size: 64px;
+  color: var(--blue-deep);
+  line-height: 1.1;
+}
+.thanks {
+  margin: 10px 0 28px;
+  font-size: 22px;
+  font-weight: 500;
+}
+.signature {
+  margin: 0;
+  font-family: "Dancing Script", cursive;
+  font-size: 30px;
+  color: var(--gold);
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes wiggle {
+  0%, 100% { transform: translateX(0) rotate(0); }
+  25% { transform: translateX(-6px) rotate(-10deg); }
+  75% { transform: translateX(6px) rotate(10deg); }
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .finger, .yes { animation: none; }
+}
