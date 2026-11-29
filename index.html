@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#fbf6ee">
+  <title>Une question pour Laura 💛</title>
+  <!-- Aperçu du lien (WhatsApp, Messages…) : ne rien dévoiler ! -->
+  <meta property="og:title" content="Laura, on a une petite question pour toi… 💛">
+  <meta property="og:description" content="Ouvre-moi et gratte le cœur ✨">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💛</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <main class="card">
+    <!-- Étape 1 : grattage -->
+    <section id="step-scratch" class="step is-active">
+      <p class="hello">Laura,</p>
+      <p class="intro">on a une petite question pour toi…</p>
+
+      <div class="heart-wrap" id="heartWrap">
+        <svg class="heart-bg" viewBox="0 0 100 90" aria-hidden="true">
+          <defs>
+            <linearGradient id="soft" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fffaf3"/>
+              <stop offset="1" stop-color="#f3e6d6"/>
+            </linearGradient>
+          </defs>
+          <path d="M50 88 C20 68 0 50 0 28 C0 12 12 0 27 0 C38 0 46 6 50 15 C54 6 62 0 73 0 C88 0 100 12 100 28 C100 50 80 68 50 88 Z"
+                fill="url(#soft)" stroke="#e7d3b4" stroke-width="1"/>
+        </svg>
+        <p class="secret" id="secret">
+          Veux-tu être<br>
+          <span class="big">la marraine</span><br>
+          de notre fils&nbsp;?
+        </p>
+        <canvas id="scratch" aria-label="Zone à gratter en forme de cœur"></canvas>
+      </div>
+
+      <p class="hint" id="hint"><span class="finger">👆</span> Gratte le cœur avec ton doigt</p>
+
+      <div class="answers" id="answers" hidden>
+        <button class="btn yes" id="yes" type="button">Oui&nbsp;! 💛</button>
+        <button class="btn no" id="no" type="button">Non</button>
+      </div>
+    </section>
+
+    <!-- Étape 2 : merci -->
+    <section id="step-thanks" class="step" hidden>
+      <p class="yay">Youpi&nbsp;!</p>
+      <p class="thanks">Merci Laura 💛</p>
+      <p class="signature">Famille Décaillet</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
